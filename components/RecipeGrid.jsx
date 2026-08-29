@@ -1,6 +1,6 @@
 import RecipeCard from "./RecipeCard";
 
-export default function RecipeGrid({ drinks, onOpen }) {
+export default function RecipeGrid({ drinks, onOpen, isFavorite, onToggleFavorite }) {
   if (drinks.length === 0) {
     return (
       <div className="grid">
@@ -14,7 +14,13 @@ export default function RecipeGrid({ drinks, onOpen }) {
   return (
     <div className="grid">
       {drinks.map((d) => (
-        <RecipeCard key={d.id} drink={d} onOpen={onOpen} />
+        <RecipeCard
+          key={d.id}
+          drink={d}
+          onOpen={onOpen}
+          isFavorite={isFavorite(d.id)}
+          onToggleFavorite={onToggleFavorite}
+        />
       ))}
     </div>
   );

@@ -1,9 +1,20 @@
 "use client";
 
-import { useEffect } from "react";
-import { TYPE_COLOR, TYPE_LABEL, buildBarSegments } from "@/lib/drinks";
+import { useEffect, useState } from "react";
+import ReactMarkdown from "react-markdown";
+import {
+  TYPE_COLOR,
+  TYPE_LABEL,
+  buildBarSegments,
+  descToMarkdown,
+  stepsToMarkdown,
+} from "@/lib/drinks";
+import { useDrinkImage } from "@/lib/useDrinkImage";
+import GlassIcon from "./GlassIcon";
 
-export default function RecipeModal({ drink, onClose }) {
+export default function RecipeModal({ drink, onClose, isFavorite, onToggleFavorite }) {
+  const [copied, setCopied] = useState(false);
+
   useEffect(() => {
     function handleKey(e) {
       if (e.key === "Escape") onClose();
@@ -12,10 +23,30 @@ export default function RecipeModal({ drink, onClose }) {
     return () => document.removeEventListener("keydown", handleKey);
   }, [onClose]);
 
+  useEffect(() => {
+    setCopied(false);
+  }, [drink]);
+
+  const { src, status } = useDrinkImage(drink?.name ?? "");
+
   if (!drink) return null;
 
   const segments = buildBarSegments(drink);
   const typesUsed = Array.from(new Set(segments.map((s) => s.type)));
+
+  function handleCopy() {
+    const text = [
+      drink.name,
+      "",
+      "Ingredients:",
+      ...drink.ingredients.map((i) => `- ${i.amt} ${i.name}`),
+      "",
+      "Method:",
+      ...drink.steps.map((s, i) => `${i + 1}. ${s}`),
+    ].join("\n");
+
+    navigator.clipboard?.writeText(text).then(() => setCopied(true));
+  }
 
   return (
     <div
@@ -29,15 +60,38 @@ export default function RecipeModal({ drink, onClose }) {
           CLOSE ✕
         </button>
 
+        <div className="ticket-photo">
+          {status === "ready" ? (
+            <img src={src} alt={drink.name} />
+          ) : (
+            <div className={`ticket-photo-fallback ${status === "loading" ? "is-loading" : ""}`}>
+              <GlassIcon glass={drink.glass} />
+            </div>
+          )}
+        </div>
+
         <p className="ticket-no">
           No. {String(drink.id + 1).padStart(2, "0")} — {drink.base.toUpperCase()}
         </p>
-        <h2>{drink.name}</h2>
+        <div className="ticket-title-row">
+          <h2>{drink.name}</h2>
+          <button
+            className={`fav-btn large ${isFavorite ? "active" : ""}`}
+            aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+            onClick={() => onToggleFavorite(drink.id)}
+          >
+            {isFavorite ? "★" : "☆"}
+          </button>
+        </div>
         <div className="meta">
           <span>
             <b>{drink.method}</b>
           </span>
           <span>{drink.glass} glass</span>
+        </div>
+
+        <div className="markdown desc-md">
+          <ReactMarkdown>{descToMarkdown(drink.desc)}</ReactMarkdown>
         </div>
 
         <p className="section-label">The Build</p>
@@ -69,15 +123,16 @@ export default function RecipeModal({ drink, onClose }) {
         </ul>
 
         <p className="section-label">Method</p>
-        <ol className="steps">
-          {drink.steps.map((step, i) => (
-            <li key={i}>{step}</li>
-          ))}
-        </ol>
+        <div className="markdown steps-md">
+          <ReactMarkdown>{stepsToMarkdown(drink.steps)}</ReactMarkdown>
+        </div>
 
         <div className="ticket-footer">
           <span className="glass-tag">{drink.glass}</span>
           <span>{drink.ingredients.length} ingredients</span>
+          <button className="copy-btn" onClick={handleCopy}>
+            {copied ? "Copied ✓" : "Copy recipe"}
+          </button>
         </div>
       </div>
     </div>

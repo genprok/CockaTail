@@ -2,7 +2,7 @@
 
 import { BASES, METHODS } from "@/lib/drinks";
 
-export default function Controls({ state, setState, resultCount, totalCount }) {
+export default function Controls({ state, setState, resultCount, totalCount, onSurpriseMe }) {
   return (
     <div className="controls">
       <div className="search-row">
@@ -19,6 +19,9 @@ export default function Controls({ state, setState, resultCount, totalCount }) {
             onChange={(e) => setState((s) => ({ ...s, q: e.target.value }))}
           />
         </div>
+        <button className="surprise-btn" onClick={onSurpriseMe} type="button">
+          🎲 Surprise me
+        </button>
         <span className="count">
           {resultCount} of {totalCount} recipes
         </span>
@@ -48,6 +51,12 @@ export default function Controls({ state, setState, resultCount, totalCount }) {
             {m}
           </button>
         ))}
+        <button
+          className={`pill favorites-pill ${state.favoritesOnly ? "active" : ""}`}
+          onClick={() => setState((s) => ({ ...s, favoritesOnly: !s.favoritesOnly }))}
+        >
+          ★ Favorites
+        </button>
       </div>
     </div>
   );

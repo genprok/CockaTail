@@ -1,6 +1,7 @@
 "use client";
 
 import { BASES, METHODS } from "@/lib/drinks";
+import { BASE_LABEL_SV, METHOD_LABEL_SV, localizeLabel } from "@/lib/drinks.sv";
 import { t } from "@/lib/i18n";
 
 export default function Controls({ state, setState, resultCount, totalCount, onSurpriseMe, lang }) {
@@ -34,7 +35,7 @@ export default function Controls({ state, setState, resultCount, totalCount, onS
             className={`pill ${state.base === b ? "active" : ""}`}
             onClick={() => setState((s) => ({ ...s, base: b }))}
           >
-            {b}
+            {localizeLabel(BASE_LABEL_SV, b, lang)}
           </button>
         ))}
       </div>
@@ -47,7 +48,7 @@ export default function Controls({ state, setState, resultCount, totalCount, onS
             className={`pill ${state.method === m ? "active" : ""}`}
             onClick={() => setState((s) => ({ ...s, method: m }))}
           >
-            {m}
+            {localizeLabel(METHOD_LABEL_SV, m, lang)}
           </button>
         ))}
         <button

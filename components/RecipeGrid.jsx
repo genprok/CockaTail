@@ -19,6 +19,7 @@ export default function RecipeGrid({ drinks, onOpen, isFavorite, onToggleFavorit
           onOpen={onOpen}
           isFavorite={isFavorite(d.id)}
           onToggleFavorite={onToggleFavorite}
+          lang={lang}
         />
       ))}
     </div>

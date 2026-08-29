@@ -2,18 +2,20 @@
 
 import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
+import { TYPE_COLOR, TYPE_LABEL, buildBarSegments, descToMarkdown, stepsToMarkdown } from "@/lib/drinks";
 import {
-  TYPE_COLOR,
-  TYPE_LABEL,
-  buildBarSegments,
-  descToMarkdown,
-  stepsToMarkdown,
-} from "@/lib/drinks";
+  localizeDrink,
+  localizeLabel,
+  TYPE_LABEL_SV,
+  BASE_LABEL_SV,
+  METHOD_LABEL_SV,
+  GLASS_LABEL_SV,
+} from "@/lib/drinks.sv";
 import { useDrinkImage } from "@/lib/useDrinkImage";
 import { t } from "@/lib/i18n";
 import GlassIcon from "./GlassIcon";
 
-export default function RecipeModal({ drink, onClose, isFavorite, onToggleFavorite, lang }) {
+export default function RecipeModal({ drink: rawDrink, onClose, isFavorite, onToggleFavorite, lang }) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -26,12 +28,14 @@ export default function RecipeModal({ drink, onClose, isFavorite, onToggleFavori
 
   useEffect(() => {
     setCopied(false);
-  }, [drink]);
+  }, [rawDrink]);
 
-  const { src, status } = useDrinkImage(drink?.name ?? "");
+  const { src, status } = useDrinkImage(rawDrink?.name ?? "");
 
-  if (!drink) return null;
+  if (!rawDrink) return null;
 
+  const drink = localizeDrink(rawDrink, lang);
+  const typeLabels = lang === "sv" ? TYPE_LABEL_SV : TYPE_LABEL;
   const segments = buildBarSegments(drink);
   const typesUsed = Array.from(new Set(segments.map((s) => s.type)));
 
@@ -72,7 +76,7 @@ export default function RecipeModal({ drink, onClose, isFavorite, onToggleFavori
         </div>
 
         <p className="ticket-no">
-          No. {String(drink.id + 1).padStart(2, "0")} — {drink.base.toUpperCase()}
+          No. {String(drink.id + 1).padStart(2, "0")} — {localizeLabel(BASE_LABEL_SV, drink.base, lang).toUpperCase()}
         </p>
         <div className="ticket-title-row">
           <h2>{drink.name}</h2>
@@ -86,9 +90,11 @@ export default function RecipeModal({ drink, onClose, isFavorite, onToggleFavori
         </div>
         <div className="meta">
           <span>
-            <b>{drink.method}</b>
+            <b>{localizeLabel(METHOD_LABEL_SV, drink.method, lang)}</b>
           </span>
-          <span>{drink.glass} {t(lang, "glass")}</span>
+          <span>
+            {localizeLabel(GLASS_LABEL_SV, drink.glass, lang)} {t(lang, "glass")}
+          </span>
         </div>
 
         <div className="markdown desc-md">
@@ -102,10 +108,10 @@ export default function RecipeModal({ drink, onClose, isFavorite, onToggleFavori
           ))}
         </div>
         <div className="build-legend">
-          {typesUsed.map((t) => (
-            <div key={t}>
-              <span className="swatch" style={{ background: TYPE_COLOR[t] }} />
-              {TYPE_LABEL[t]}
+          {typesUsed.map((type) => (
+            <div key={type}>
+              <span className="swatch" style={{ background: TYPE_COLOR[type] }} />
+              {typeLabels[type]}
             </div>
           ))}
         </div>
@@ -129,7 +135,7 @@ export default function RecipeModal({ drink, onClose, isFavorite, onToggleFavori
         </div>
 
         <div className="ticket-footer">
-          <span className="glass-tag">{drink.glass}</span>
+          <span className="glass-tag">{localizeLabel(GLASS_LABEL_SV, drink.glass, lang)}</span>
           <span>{t(lang, "ingredientsCount", drink.ingredients.length)}</span>
           <button className="copy-btn" onClick={handleCopy}>
             {copied ? t(lang, "copied") : t(lang, "copyRecipe")}

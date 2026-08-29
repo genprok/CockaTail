@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { DRINKS } from "@/lib/drinks";
 import { useFavorites } from "@/lib/useFavorites";
 import { useLanguage } from "@/lib/useLanguage";
+import { localizeDrink } from "@/lib/drinks.sv";
 import Header from "@/components/Header";
 import Controls from "@/components/Controls";
 import RecipeGrid from "@/components/RecipeGrid";
@@ -22,7 +23,12 @@ export default function Page() {
       if (state.method !== "All" && d.method !== state.method) return false;
       if (state.favoritesOnly && !isFavorite(d.id)) return false;
       if (state.q) {
-        const hay = (d.name + " " + d.ingredients.map((i) => i.name).join(" ")).toLowerCase();
+        const svDrink = localizeDrink(d, "sv");
+        const hay = (
+          d.name + " " + svDrink.name + " " +
+          d.ingredients.map((i) => i.name).join(" ") + " " +
+          svDrink.ingredients.map((i) => i.name).join(" ")
+        ).toLowerCase();
         if (!hay.includes(state.q.toLowerCase())) return false;
       }
       return true;

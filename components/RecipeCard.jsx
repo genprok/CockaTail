@@ -2,15 +2,17 @@
 
 import ReactMarkdown from "react-markdown";
 import { TYPE_COLOR, buildBarSegments, descToMarkdown } from "@/lib/drinks";
+import { localizeDrink, localizeLabel, BASE_LABEL_SV, METHOD_LABEL_SV, GLASS_LABEL_SV } from "@/lib/drinks.sv";
 import { useDrinkImage } from "@/lib/useDrinkImage";
 import GlassIcon from "./GlassIcon";
 
-export default function RecipeCard({ drink, onOpen, isFavorite, onToggleFavorite }) {
+export default function RecipeCard({ drink: rawDrink, onOpen, isFavorite, onToggleFavorite, lang }) {
+  const drink = localizeDrink(rawDrink, lang);
   const segments = buildBarSegments(drink);
-  const { src, status } = useDrinkImage(drink.name);
+  const { src, status } = useDrinkImage(rawDrink.name);
 
   return (
-    <div className="card" onClick={() => onOpen(drink.id)}>
+    <div className="card" onClick={() => onOpen(rawDrink.id)}>
       <div className="card-photo">
         {status === "ready" ? (
           <img src={src} alt={drink.name} loading="lazy" />
@@ -21,10 +23,10 @@ export default function RecipeCard({ drink, onOpen, isFavorite, onToggleFavorite
         )}
         <button
           className={`fav-btn ${isFavorite ? "active" : ""}`}
-          aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+          aria-label={isFavorite ? (lang === "sv" ? "Ta bort favorit" : "Remove from favorites") : (lang === "sv" ? "Lägg till favorit" : "Add to favorites")}
           onClick={(e) => {
             e.stopPropagation();
-            onToggleFavorite(drink.id);
+            onToggleFavorite(rawDrink.id);
           }}
         >
           {isFavorite ? "★" : "☆"}
@@ -34,7 +36,8 @@ export default function RecipeCard({ drink, onOpen, isFavorite, onToggleFavorite
       <span className="card-no">No. {String(drink.id + 1).padStart(2, "0")}</span>
       <h3>{drink.name}</h3>
       <div className="tags">
-        {drink.base} · {drink.method} · {drink.glass}
+        {localizeLabel(BASE_LABEL_SV, drink.base, lang)} · {localizeLabel(METHOD_LABEL_SV, drink.method, lang)} ·{" "}
+        {localizeLabel(GLASS_LABEL_SV, drink.glass, lang)}
       </div>
       <div className="desc markdown">
         <ReactMarkdown>{descToMarkdown(drink.desc)}</ReactMarkdown>

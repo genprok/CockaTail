@@ -1,12 +1,11 @@
 import RecipeCard from "./RecipeCard";
+import { t } from "@/lib/i18n";
 
-export default function RecipeGrid({ drinks, onOpen, isFavorite, onToggleFavorite }) {
+export default function RecipeGrid({ drinks, onOpen, isFavorite, onToggleFavorite, lang }) {
   if (drinks.length === 0) {
     return (
       <div className="grid">
-        <div className="empty-state">
-          No recipes match that search. Try a different spirit or ingredient.
-        </div>
+        <div className="empty-state">{t(lang, "emptyState")}</div>
       </div>
     );
   }

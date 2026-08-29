@@ -10,9 +10,10 @@ import {
   stepsToMarkdown,
 } from "@/lib/drinks";
 import { useDrinkImage } from "@/lib/useDrinkImage";
+import { t } from "@/lib/i18n";
 import GlassIcon from "./GlassIcon";
 
-export default function RecipeModal({ drink, onClose, isFavorite, onToggleFavorite }) {
+export default function RecipeModal({ drink, onClose, isFavorite, onToggleFavorite, lang }) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -57,7 +58,7 @@ export default function RecipeModal({ drink, onClose, isFavorite, onToggleFavori
     >
       <div className="ticket">
         <button className="ticket-close" onClick={onClose}>
-          CLOSE ✕
+          {t(lang, "close")}
         </button>
 
         <div className="ticket-photo">
@@ -87,14 +88,14 @@ export default function RecipeModal({ drink, onClose, isFavorite, onToggleFavori
           <span>
             <b>{drink.method}</b>
           </span>
-          <span>{drink.glass} glass</span>
+          <span>{drink.glass} {t(lang, "glass")}</span>
         </div>
 
         <div className="markdown desc-md">
           <ReactMarkdown>{descToMarkdown(drink.desc)}</ReactMarkdown>
         </div>
 
-        <p className="section-label">The Build</p>
+        <p className="section-label">{t(lang, "theBuild")}</p>
         <div className="build-bar">
           {segments.map((s, i) => (
             <span key={i} style={{ width: `${s.pct}%`, background: TYPE_COLOR[s.type] }} />
@@ -109,7 +110,7 @@ export default function RecipeModal({ drink, onClose, isFavorite, onToggleFavori
           ))}
         </div>
 
-        <p className="section-label">Ingredients</p>
+        <p className="section-label">{t(lang, "ingredients")}</p>
         <ul className="ingredients">
           {drink.ingredients.map((ing, i) => (
             <li key={i}>
@@ -122,16 +123,16 @@ export default function RecipeModal({ drink, onClose, isFavorite, onToggleFavori
           ))}
         </ul>
 
-        <p className="section-label">Method</p>
+        <p className="section-label">{t(lang, "methodLabel")}</p>
         <div className="markdown steps-md">
           <ReactMarkdown>{stepsToMarkdown(drink.steps)}</ReactMarkdown>
         </div>
 
         <div className="ticket-footer">
           <span className="glass-tag">{drink.glass}</span>
-          <span>{drink.ingredients.length} ingredients</span>
+          <span>{t(lang, "ingredientsCount", drink.ingredients.length)}</span>
           <button className="copy-btn" onClick={handleCopy}>
-            {copied ? "Copied ✓" : "Copy recipe"}
+            {copied ? t(lang, "copied") : t(lang, "copyRecipe")}
           </button>
         </div>
       </div>

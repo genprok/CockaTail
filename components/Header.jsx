@@ -1,14 +1,29 @@
-export default function Header() {
+"use client";
+
+import { LANGUAGES, t } from "@/lib/i18n";
+
+export default function Header({ lang, onChangeLang }) {
   return (
     <header>
-      <p className="eyebrow">Back Bar / No. 01</p>
+      <div className="header-top">
+        <p className="eyebrow">{t(lang, "eyebrow")}</p>
+        <div className="lang-switch">
+          {LANGUAGES.map((l) => (
+            <button
+              key={l.code}
+              className={`lang-btn ${lang === l.code ? "active" : ""}`}
+              onClick={() => onChangeLang(l.code)}
+            >
+              {l.label}
+            </button>
+          ))}
+        </div>
+      </div>
       <h1>
-        Cocka<em>Tail</em>
+        {t(lang, "titlePrefix")}
+        <em>{t(lang, "titleEm")}</em>
       </h1>
-      <p className="sub">
-        Thirty-two recipes, built the way a bar actually builds them — full pours, ratios, and
-        method. No stories, just the ticket.
-      </p>
+      <p className="sub">{t(lang, "subtitle")}</p>
     </header>
   );
 }

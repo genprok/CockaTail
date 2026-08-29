@@ -1,8 +1,9 @@
 "use client";
 
 import { BASES, METHODS } from "@/lib/drinks";
+import { t } from "@/lib/i18n";
 
-export default function Controls({ state, setState, resultCount, totalCount, onSurpriseMe }) {
+export default function Controls({ state, setState, resultCount, totalCount, onSurpriseMe, lang }) {
   return (
     <div className="controls">
       <div className="search-row">
@@ -13,22 +14,20 @@ export default function Controls({ state, setState, resultCount, totalCount, onS
           </svg>
           <input
             type="text"
-            placeholder="Search by name or ingredient…"
+            placeholder={t(lang, "searchPlaceholder")}
             autoComplete="off"
             value={state.q}
             onChange={(e) => setState((s) => ({ ...s, q: e.target.value }))}
           />
         </div>
         <button className="surprise-btn" onClick={onSurpriseMe} type="button">
-          🎲 Surprise me
+          {t(lang, "surpriseMe")}
         </button>
-        <span className="count">
-          {resultCount} of {totalCount} recipes
-        </span>
+        <span className="count">{t(lang, "resultsOf", resultCount, totalCount)}</span>
       </div>
 
       <div className="filter-group">
-        <span className="filter-label">Base</span>
+        <span className="filter-label">{t(lang, "base")}</span>
         {BASES.map((b) => (
           <button
             key={b}
@@ -41,7 +40,7 @@ export default function Controls({ state, setState, resultCount, totalCount, onS
       </div>
 
       <div className="filter-group">
-        <span className="filter-label">Method</span>
+        <span className="filter-label">{t(lang, "method")}</span>
         {METHODS.map((m) => (
           <button
             key={m}
@@ -55,7 +54,7 @@ export default function Controls({ state, setState, resultCount, totalCount, onS
           className={`pill favorites-pill ${state.favoritesOnly ? "active" : ""}`}
           onClick={() => setState((s) => ({ ...s, favoritesOnly: !s.favoritesOnly }))}
         >
-          ★ Favorites
+          {t(lang, "favorites")}
         </button>
       </div>
     </div>

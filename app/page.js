@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { DRINKS } from "@/lib/drinks";
 import { useFavorites } from "@/lib/useFavorites";
+import { useLanguage } from "@/lib/useLanguage";
 import Header from "@/components/Header";
 import Controls from "@/components/Controls";
 import RecipeGrid from "@/components/RecipeGrid";
@@ -13,6 +14,7 @@ export default function Page() {
   const [state, setState] = useState({ base: "All", method: "All", q: "", favoritesOnly: false });
   const [openId, setOpenId] = useState(null);
   const { toggle: toggleFavorite, isFavorite } = useFavorites();
+  const [lang, setLang] = useLanguage();
 
   const filtered = useMemo(() => {
     return DRINKS.filter((d) => {
@@ -37,26 +39,29 @@ export default function Page() {
 
   return (
     <>
-      <Header />
+      <Header lang={lang} onChangeLang={setLang} />
       <Controls
         state={state}
         setState={setState}
         resultCount={filtered.length}
         totalCount={DRINKS.length}
         onSurpriseMe={handleSurpriseMe}
+        lang={lang}
       />
       <RecipeGrid
         drinks={filtered}
         onOpen={setOpenId}
         isFavorite={isFavorite}
         onToggleFavorite={toggleFavorite}
+        lang={lang}
       />
-      <Footer />
+      <Footer lang={lang} />
       <RecipeModal
         drink={activeDrink}
         onClose={() => setOpenId(null)}
         isFavorite={activeDrink ? isFavorite(activeDrink.id) : false}
         onToggleFavorite={toggleFavorite}
+        lang={lang}
       />
     </>
   );

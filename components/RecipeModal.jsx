@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { TYPE_COLOR, TYPE_LABEL, buildBarSegments, descToMarkdown, stepsToMarkdown } from "@/lib/drinks";
 import {
-  localizeDrink,
   localizeLabel,
   TYPE_LABEL_SV,
   BASE_LABEL_SV,
@@ -15,7 +14,7 @@ import { useDrinkImage } from "@/lib/useDrinkImage";
 import { t } from "@/lib/i18n";
 import GlassIcon from "./GlassIcon";
 
-export default function RecipeModal({ drink: rawDrink, onClose, isFavorite, onToggleFavorite, lang }) {
+export default function RecipeModal({ drink, onClose, isFavorite, onToggleFavorite, lang }) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -28,13 +27,12 @@ export default function RecipeModal({ drink: rawDrink, onClose, isFavorite, onTo
 
   useEffect(() => {
     setCopied(false);
-  }, [rawDrink]);
+  }, [drink]);
 
-  const { src, status } = useDrinkImage(rawDrink?.name ?? "");
+  const { src, status } = useDrinkImage(drink?.name ?? "");
 
-  if (!rawDrink) return null;
+  if (!drink) return null;
 
-  const drink = localizeDrink(rawDrink, lang);
   const typeLabels = lang === "sv" ? TYPE_LABEL_SV : TYPE_LABEL;
   const segments = buildBarSegments(drink);
   const typesUsed = Array.from(new Set(segments.map((s) => s.type)));

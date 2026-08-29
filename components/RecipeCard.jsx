@@ -2,17 +2,16 @@
 
 import ReactMarkdown from "react-markdown";
 import { TYPE_COLOR, buildBarSegments, descToMarkdown } from "@/lib/drinks";
-import { localizeDrink, localizeLabel, BASE_LABEL_SV, METHOD_LABEL_SV, GLASS_LABEL_SV } from "@/lib/drinks.sv";
+import { BASE_LABEL_SV, METHOD_LABEL_SV, GLASS_LABEL_SV, localizeLabel } from "@/lib/drinks.sv";
 import { useDrinkImage } from "@/lib/useDrinkImage";
 import GlassIcon from "./GlassIcon";
 
-export default function RecipeCard({ drink: rawDrink, onOpen, isFavorite, onToggleFavorite, lang }) {
-  const drink = localizeDrink(rawDrink, lang);
+export default function RecipeCard({ drink, onOpen, isFavorite, onToggleFavorite, lang }) {
   const segments = buildBarSegments(drink);
-  const { src, status } = useDrinkImage(rawDrink.name);
+  const { src, status } = useDrinkImage(drink.name);
 
   return (
-    <div className="card" onClick={() => onOpen(rawDrink.id)}>
+    <div className="card" onClick={() => onOpen(drink.id)}>
       <div className="card-photo">
         {status === "ready" ? (
           <img src={src} alt={drink.name} loading="lazy" />
@@ -23,10 +22,14 @@ export default function RecipeCard({ drink: rawDrink, onOpen, isFavorite, onTogg
         )}
         <button
           className={`fav-btn ${isFavorite ? "active" : ""}`}
-          aria-label={isFavorite ? (lang === "sv" ? "Ta bort favorit" : "Remove from favorites") : (lang === "sv" ? "Lägg till favorit" : "Add to favorites")}
+          aria-label={
+            isFavorite
+              ? lang === "sv" ? "Ta bort favorit" : "Remove from favorites"
+              : lang === "sv" ? "Lägg till favorit" : "Add to favorites"
+          }
           onClick={(e) => {
             e.stopPropagation();
-            onToggleFavorite(rawDrink.id);
+            onToggleFavorite(drink.id);
           }}
         >
           {isFavorite ? "★" : "☆"}

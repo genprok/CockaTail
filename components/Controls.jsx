@@ -1,10 +1,9 @@
 "use client";
 
-import { BASES, METHODS } from "@/lib/drinks";
 import { BASE_LABEL_SV, METHOD_LABEL_SV, localizeLabel } from "@/lib/drinks.sv";
 import { t } from "@/lib/i18n";
 
-export default function Controls({ state, setState, resultCount, totalCount, onSurpriseMe, lang }) {
+export default function Controls({ state, setState, resultCount, totalCount, onSurpriseMe, lang, bases, methods }) {
   return (
     <div className="controls">
       <div className="search-row">
@@ -29,7 +28,7 @@ export default function Controls({ state, setState, resultCount, totalCount, onS
 
       <div className="filter-group">
         <span className="filter-label">{t(lang, "base")}</span>
-        {BASES.map((b) => (
+        {bases.map((b) => (
           <button
             key={b}
             className={`pill ${state.base === b ? "active" : ""}`}
@@ -42,7 +41,7 @@ export default function Controls({ state, setState, resultCount, totalCount, onS
 
       <div className="filter-group">
         <span className="filter-label">{t(lang, "method")}</span>
-        {METHODS.map((m) => (
+        {methods.map((m) => (
           <button
             key={m}
             className={`pill ${state.method === m ? "active" : ""}`}
